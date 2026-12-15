@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6121
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.livestockdairyherdops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6121")
+  (:iri-base "https://itonami.cloud/ns/livestock-dairy-herd-ops#")
+
+  (class :livestock-dairy-herd-ops/HerdRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:livestock-dairy-herd-ops/DomainGovernedArtifact])
+    (:primary-key :livestock-dairy-herd-ops/herdId)
+    (:required [:livestock-dairy-herd-ops/herdId :livestock-dairy-herd-ops/herdName :livestock-dairy-herd-ops/locationLat :livestock-dairy-herd-ops/locationLon :livestock-dairy-herd-ops/totalHeadCount :livestock-dairy-herd-ops/lastAuditTimestamp])
+    (:invariant "No robot task proposal may be executed without a corresponding GovernorAuditEntry with decisionOutcome of 'approved' or 'escalated-to-human'")
+    (:meaning "Defines the boundary between operator-owned herd data and robot-proposed actions, ensuring the operator retains sovereignty over their lives"))
+
+  (class :livestock-dairy-herd-ops/LivestockMember
+    (:extends [:kotoba/Resource])
+    (:implements [:livestock-dairy-herd-ops/DomainGovernedArtifact])
+    (:primary-key :livestock-dairy-herd-ops/memberId)
+    (:required [:livestock-dairy-herd-ops/memberId :livestock-dairy-herd-ops/tagNumber :livestock-dairy-herd-ops/species :livestock-dairy-herd-ops/breed :livestock-dairy-herd-ops/birthDate :livestock-dairy-herd-ops/healthScore :livestock-dairy-herd-ops/isPregnant :livestock-dairy-herd-ops/herdId :livestock-dairy-herd-ops/proposalId])
+    (:invariant "Any RobotTaskProposal with riskLevel of 'high' or 'safety-critical' must have humanSignoffRequired=true in its associated GovernorAuditEntry")
+    (:meaning "Enforces that high-risk and safety-critical actions (veterinary medication, proximity to large livestock) require explicit human sign-off be"))
+
+  (class :livestock-dairy-herd-ops/RobotTaskProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:livestock-dairy-herd-ops/DomainGovernedArtifact])
+    (:primary-key :livestock-dairy-herd-ops/proposalId)
+    (:required [:livestock-dairy-herd-ops/proposalId :livestock-dairy-herd-ops/taskType :livestock-dairy-herd-ops/riskLevel :livestock-dairy-herd-ops/targetMemberId :livestock-dairy-herd-ops/proposedByActorId :livestock-dairy-herd-ops/governorDecision :livestock-dairy-herd-ops/submittedTimestamp])
+    (:invariant "Every DairyProductionLog must be linked to exactly one LivestockMember, which must be linked to exactly one HerdRecord.")
+    (:meaning "Links dairy production logs to individual livestock members and their parent herd, ensuring full traceability from milk yield back to animal"))
+
+  (class :livestock-dairy-herd-ops/DairyProductionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:livestock-dairy-herd-ops/DomainGovernedArtifact])
+    (:primary-key :livestock-dairy-herd-ops/logId)
+    (:required [:livestock-dairy-herd-ops/logId :livestock-dairy-herd-ops/yieldLiters :livestock-dairy-herd-ops/fatContentPercent :livestock-dairy-herd-ops/proteinContentPercent :livestock-dairy-herd-ops/sessionTimestamp :livestock-dairy-herd-ops/isQualityAlert :livestock-dairy-herd-ops/memberId])
+    (:invariant "A FeedDispensingSchedule with isActive=true must reference a HerdRecord whose totalHeadCount is greater than zero.")
+    (:meaning "Ensures that feed dispensing schedules remain consistent with herd composition and individual animal health requirements."))
+
+  (class :livestock-dairy-herd-ops/GovernorAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:livestock-dairy-herd-ops/DomainGovernedArtifact])
+    (:primary-key :livestock-dairy-herd-ops/auditId)
+    (:required [:livestock-dairy-herd-ops/auditId :livestock-dairy-herd-ops/proposalId :livestock-dairy-herd-ops/decisionOutcome :livestock-dairy-herd-ops/governorReasonCode :livestock-dairy-herd-ops/humanSignoffRequired :livestock-dairy-herd-ops/auditTimestamp])
+    (:invariant "Once a GovernorAuditEntry is created, its auditTimestamp and decisionOutcome fields must never be altered.")
+    (:meaning "Guarantees that governor audit entries are append-only and cannot be modified after recording, preserving the integrity of the compliance le"))
+
+  (class :livestock-dairy-herd-ops/FeedDispensingSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:livestock-dairy-herd-ops/DomainGovernedArtifact])
+    (:primary-key :livestock-dairy-herd-ops/scheduleId)
+    (:required [:livestock-dairy-herd-ops/scheduleId :livestock-dairy-herd-ops/feedType :livestock-dairy-herd-ops/dailyQuantityKg :livestock-dairy-herd-ops/dispensingIntervalMinutes :livestock-dairy-herd-ops/isActive :livestock-dairy-herd-ops/lastModifiedTimestamp :livestock-dairy-herd-ops/herdId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A schedule defining feed quantities and timing for a herd or individual member, optimized by the actor layer."))
+
+  (relation :livestock-dairy-herd-ops/herdContainsMember
+    (:from :livestock-dairy-herd-ops/HerdRecord)
+    (:to :livestock-dairy-herd-ops/LivestockMember)
+    (:foreign-key :livestock-dairy-herd-ops/herdId))
+
+  (relation :livestock-dairy-herd-ops/memberHasProductionLog
+    (:from :livestock-dairy-herd-ops/LivestockMember)
+    (:to :livestock-dairy-herd-ops/DairyProductionLog)
+    (:foreign-key :livestock-dairy-herd-ops/memberId))
+
+  (relation :livestock-dairy-herd-ops/proposalTargetsMember
+    (:from :livestock-dairy-herd-ops/RobotTaskProposal)
+    (:to :livestock-dairy-herd-ops/LivestockMember)
+    (:foreign-key :livestock-dairy-herd-ops/proposalId))
+
+  (relation :livestock-dairy-herd-ops/proposalAuditedByEntry
+    (:from :livestock-dairy-herd-ops/RobotTaskProposal)
+    (:to :livestock-dairy-herd-ops/GovernorAuditEntry)
+    (:foreign-key :livestock-dairy-herd-ops/proposalId))
+
+  (relation :livestock-dairy-herd-ops/herdHasFeedSchedule
+    (:from :livestock-dairy-herd-ops/HerdRecord)
+    (:to :livestock-dairy-herd-ops/FeedDispensingSchedule)
+    (:foreign-key :livestock-dairy-herd-ops/herdId))
+
+  (action :livestock-dairy-herd-ops/register-new-herd
+    (:target :livestock-dairy-herd-ops/HerdRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new herd under the operator's ownership, initializing location and head-count tracking."))
+
+  (action :livestock-dairy-herd-ops/submit-robot-task-proposal
+    (:target :livestock-dairy-herd-ops/RobotTaskProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows the actor layer to submit a new robot task proposal for governor review before any physical execution."))
+
+  (action :livestock-dairy-herd-ops/approve-governor-decision
+    (:target :livestock-dairy-herd-ops/GovernorAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human sign-off approval for a safety-critical or high-risk robot task proposal."))
+
+  (action :livestock-dairy-herd-ops/log-dairy-production-session
+    (:target :livestock-dairy-herd-ops/DairyProductionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records milk yield and quality metrics from a milking session for a specific livestock member."))
+
+  (action :livestock-dairy-herd-ops/update-feed-dispensing-schedule
+    (:target :livestock-dairy-herd-ops/FeedDispensingSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies feed quantities, timing, or activation status for an existing feed dispensing schedule."))
+
+)

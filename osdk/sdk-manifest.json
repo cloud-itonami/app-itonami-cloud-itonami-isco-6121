@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-612-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6121",
+  "ontologySha256": "eeebd2b01ecdd46a0e0a004542a2630cb3668a28ccf0c19a499e66ffb4443711",
+  "ontologyMetadataSha256": "031083bb28090afe54fc26dcbf9f3a693d6e8b58e3c2a7e0cf6f2c6d610790dd",
+  "sdkTreeSha256": "4d3c6663d32cc64d3c8b71ee9e0eea462707a5b5b91443a03225dd1ad860a795",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4989ed360405e425b7169c2fccaf5bc2c21a7d6024bc360e218d7f101b62686c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8873d0c33967eea77aaf6116cee5d3232c4827eb1d299264d876a8918673c830"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fe24f5e4789e7d5a2a2db110a7c6f6d5b9a3beab9b69e15b205bf133c23ee9ba"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorDecision.ts",
+      "sha256": "576f2d0b5ae74c569847fd2ef2c45f4cefe3c7bac4f218581fbbe2c4bd2d4a3e"
+    },
+    {
+      "path": "sdk/ontology/actions/logDairyProductionSession.ts",
+      "sha256": "4f058e3ecaf4aa4b1aea95d40e83c5ea7540bb6e6c67cadedce1c12a5e1ac943"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewHerd.ts",
+      "sha256": "ae431408555a35706a9eb749bac61a42fb43df27ea38452370b08101029007c2"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRobotTaskProposal.ts",
+      "sha256": "39f1b8daf40ea97a50de200d64db0df83193010d3820a0fc5a5f9442ea14ff67"
+    },
+    {
+      "path": "sdk/ontology/actions/updateFeedDispensingSchedule.ts",
+      "sha256": "d27d64d77784830dadb960fc9ddaef09384ea685f9f0c1717fde689edf906da4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "70517ffd1cb5bbf257502fd568244898ba91f247af447f9cd843b6a3b28624a7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6472e607c9f0ab2853db9d2237301bf4256508e4c2d4c064fa6b484dc94c046f"
+    },
+    {
+      "path": "sdk/ontology/objects/DairyProductionLog.ts",
+      "sha256": "338b64a4d9779146abce217aeebc33a43367e9caa8f245e6ebc9f86929b88afc"
+    },
+    {
+      "path": "sdk/ontology/objects/FeedDispensingSchedule.ts",
+      "sha256": "e56da36111dcef522a8f3d0a4fda33f962e2b3cd443e866c05cbdd4db4d3b874"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorAuditEntry.ts",
+      "sha256": "44ee377c8227364a7f1dc94e8fdc81d1a612b41bb917e08b9d5588a3fa79a744"
+    },
+    {
+      "path": "sdk/ontology/objects/HerdRecord.ts",
+      "sha256": "b9e55747192e2fa5c8528e4aa8dede5e1e31933dd09f92da8adfa853208fba54"
+    },
+    {
+      "path": "sdk/ontology/objects/LivestockMember.ts",
+      "sha256": "bdd3573e7ee6d8a0989a0d7c77114b925ff12f007423ed373eb2efa991fc8b89"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotTaskProposal.ts",
+      "sha256": "a275633cc12fff35888510565a0155aba43877b1b0036575ccb084d6410b4ce4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
