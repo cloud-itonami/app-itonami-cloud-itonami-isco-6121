@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotTaskProposal } from './RobotTaskProposal.js';
+import type { Isco6121ConceptNode } from './Isco6121ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorAuditEntry {
+export namespace Isco6121CrosswalkEdge {
   export type PropertyKeys =
-    | 'auditId'
-    | 'auditTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionOutcome'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorReasonCode'
-    | 'humanSignoffRequired'
-    | 'proposalId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposalRecord: $SingleLinkAccessor<RobotTaskProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6121ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditTimestamp'
+     *   display name: 'ConceptNodeId'
      */
-    readonly auditTimestamp: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +58,9 @@ export namespace GovernorAuditEntry {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionOutcome'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionOutcome: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace GovernorAuditEntry {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorReasonCode'
+     *   display name: 'MappingRelation'
      */
-    readonly governorReasonCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HumanSignoffRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly humanSignoffRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace GovernorAuditEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorAuditEntry, GovernorAuditEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6121CrosswalkEdge, Isco6121CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorAuditEntry.Props = keyof GovernorAuditEntry.Props,
-  > = $Osdk.Instance<GovernorAuditEntry, OPTIONS, K>;
+    K extends keyof Isco6121CrosswalkEdge.Props = keyof Isco6121CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6121CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorAuditEntry.Props = keyof GovernorAuditEntry.Props,
+    K extends keyof Isco6121CrosswalkEdge.Props = keyof Isco6121CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorAuditEntry extends $ObjectTypeDefinition {
+export interface Isco6121CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorAuditEntry';
-  primaryKeyApiName: 'auditId';
+  apiName: 'Isco6121CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorAuditEntry.ObjectSet;
-    props: GovernorAuditEntry.Props;
-    linksType: GovernorAuditEntry.Links;
-    strictProps: GovernorAuditEntry.StrictProps;
-    requiredProps: 'auditId';
-    apiName: 'GovernorAuditEntry';
-    description: 'An immutable audit record of a governor decision on a robot task proposal, ensuring traceability and compliance.';
-    displayName: 'Governor Audit Entry';
+    objectSet: Isco6121CrosswalkEdge.ObjectSet;
+    props: Isco6121CrosswalkEdge.Props;
+    linksType: Isco6121CrosswalkEdge.Links;
+    strictProps: Isco6121CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6121CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6121 concepts to external registries.';
+    displayName: 'ISCO-6121 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposalRecord: $ObjectMetadata.Link<RobotTaskProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6121ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'auditId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditId'
+       *   display name: 'CanonicalTargetId'
        */
-      auditId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditTimestamp'
+       *   display name: 'ConceptNodeId'
        */
-      auditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +193,9 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionOutcome'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorReasonCode'
+       *   display name: 'MappingRelation'
        */
-      governorReasonCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HumanSignoffRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      humanSignoffRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorAuditEntry';
+    rid: 'ri.Isco6121CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'auditId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorAuditEntry = {
+export const Isco6121CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorAuditEntry',
+  apiName: 'Isco6121CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'auditId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorAuditEntry',
+    rid: 'ri.Isco6121CrosswalkEdge',
   },
-} satisfies GovernorAuditEntry & { internalDoNotUseMetadata: { rid: string } } as GovernorAuditEntry;
+} satisfies Isco6121CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6121CrosswalkEdge;

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HerdRecord } from './HerdRecord.js';
-import type { DairyProductionLog } from './DairyProductionLog.js';
-import type { RobotTaskProposal } from './RobotTaskProposal.js';
+import type { Isco6121SchemeEntry } from './Isco6121SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LivestockMember {
+export namespace Isco6121Receipt {
   export type PropertyKeys =
-    | 'birthDate'
-    | 'breed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'healthScore'
-    | 'herdId'
-    | 'isPregnant'
-    | 'memberId'
-    | 'proposalId'
-    | 'species'
-    | 'tagNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly herdRecord: $SingleLinkAccessor<HerdRecord>;
-    readonly productionLogs: DairyProductionLog.ObjectSet;
-    readonly proposalRecord: $SingleLinkAccessor<RobotTaskProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6121SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BirthDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly birthDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Breed'
-     */
-    readonly breed: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,45 +70,39 @@ export namespace LivestockMember {
     /**
      *   property status: active
      *
-     *   display name: 'HealthScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly healthScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HerdId'
+     *   display name: 'ReceiptId'
      */
-    readonly herdId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsPregnant'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isPregnant: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'RootCid'
      */
-    readonly memberId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Species'
+     *   display name: 'StorageBackend'
      */
-    readonly species: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TagNumber'
-     */
-    readonly tagNumber: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,38 +115,44 @@ export namespace LivestockMember {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LivestockMember, LivestockMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6121Receipt, Isco6121Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LivestockMember.Props = keyof LivestockMember.Props,
-  > = $Osdk.Instance<LivestockMember, OPTIONS, K>;
+    K extends keyof Isco6121Receipt.Props = keyof Isco6121Receipt.Props,
+  > = $Osdk.Instance<Isco6121Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LivestockMember.Props = keyof LivestockMember.Props,
+    K extends keyof Isco6121Receipt.Props = keyof Isco6121Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LivestockMember extends $ObjectTypeDefinition {
+export interface Isco6121Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LivestockMember';
-  primaryKeyApiName: 'memberId';
+  apiName: 'Isco6121Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LivestockMember.ObjectSet;
-    props: LivestockMember.Props;
-    linksType: LivestockMember.Links;
-    strictProps: LivestockMember.StrictProps;
-    requiredProps: 'memberId';
-    apiName: 'LivestockMember';
-    description: 'An individual animal within a herd, with health and production attributes tracked by the monitoring robot.';
-    displayName: 'Livestock Member';
+    objectSet: Isco6121Receipt.ObjectSet;
+    props: Isco6121Receipt.Props;
+    linksType: Isco6121Receipt.Links;
+    strictProps: Isco6121Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6121Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6121.';
+    displayName: 'ISCO-6121 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,32 +160,24 @@ export interface LivestockMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      herdRecord: $ObjectMetadata.Link<HerdRecord, false>;
-      productionLogs: $ObjectMetadata.Link<DairyProductionLog, true>;
-      proposalRecord: $ObjectMetadata.Link<RobotTaskProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco6121SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'memberId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BirthDate'
+       *   display name: 'CanonicalTargetId'
        */
-      birthDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Breed'
-       */
-      breed: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,45 +205,39 @@ export interface LivestockMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HealthScore'
+       *   display name: 'OntologyVerificationState'
        */
-      healthScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HerdId'
+       *   display name: 'ReceiptId'
        */
-      herdId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPregnant'
+       *   display name: 'RepositoryAnchorId'
        */
-      isPregnant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'RootCid'
        */
-      memberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'SchemeEntryId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Species'
+       *   display name: 'StorageBackend'
        */
-      species: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TagNumber'
-       */
-      tagNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -275,22 +250,28 @@ export interface LivestockMember extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LivestockMember';
+    rid: 'ri.Isco6121Receipt';
     status: 'ACTIVE';
-    titleProperty: 'memberId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LivestockMember = {
+export const Isco6121Receipt = {
   type: 'object',
-  apiName: 'LivestockMember',
+  apiName: 'Isco6121Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'memberId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LivestockMember',
+    rid: 'ri.Isco6121Receipt',
   },
-} satisfies LivestockMember & { internalDoNotUseMetadata: { rid: string } } as LivestockMember;
+} satisfies Isco6121Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6121Receipt;
