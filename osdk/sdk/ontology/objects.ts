@@ -1,6 +1,6 @@
-export { DairyProductionLog } from './objects/DairyProductionLog.js';
-export { FeedDispensingSchedule } from './objects/FeedDispensingSchedule.js';
-export { GovernorAuditEntry } from './objects/GovernorAuditEntry.js';
-export { HerdRecord } from './objects/HerdRecord.js';
-export { LivestockMember } from './objects/LivestockMember.js';
-export { RobotTaskProposal } from './objects/RobotTaskProposal.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco6121ConceptNode } from './objects/Isco6121ConceptNode.js';
+export { Isco6121CrosswalkEdge } from './objects/Isco6121CrosswalkEdge.js';
+export { Isco6121Receipt } from './objects/Isco6121Receipt.js';
+export { Isco6121SchemeEntry } from './objects/Isco6121SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,32 +1,41 @@
 {
   "actionTypes": {
-    "approve-governor-decision": {
-      "apiName": "approve-governor-decision",
-      "description": "Records a human sign-off approval for a safety-critical or high-risk robot task proposal.",
-      "displayName": "Approve Governor Decision",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISCO-6121 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "GovernorAuditEntry",
+          "objectTypeApiName": "Isco6121SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "auditId": {
+        "canonicalParentScheme": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuditId",
+          "displayName": "CanonicalParentScheme",
           "required": true,
           "typeClasses": []
         },
-        "auditTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AuditTimestamp",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -35,15 +44,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decisionOutcome": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionOutcome",
           "required": true,
           "typeClasses": []
         },
@@ -118,30 +118,48 @@
             }
           }
         },
-        "governorReasonCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernorReasonCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "humanSignoffRequired": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HumanSignoffRequired",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "proposalId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
           "required": true,
           "typeClasses": []
         },
@@ -164,26 +182,53 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.approve-governor-decision",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "log-dairy-production-session": {
-      "apiName": "log-dairy-production-session",
-      "description": "Records milk yield and quality metrics from a milking session for a specific livestock member.",
-      "displayName": "Log Dairy Production Session",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISCO-6121.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "DairyProductionLog",
+          "objectTypeApiName": "Isco6121CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
           "required": true,
           "typeClasses": []
         },
@@ -223,15 +268,6 @@
             }
           }
         },
-        "fatContentPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FatContentPercent",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -267,49 +303,49 @@
             }
           }
         },
-        "isQualityAlert": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsQualityAlert",
-          "required": false,
-          "typeClasses": []
-        },
-        "logId": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LogId",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "memberId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "proteinContentPercent": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ProteinContentPercent",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
           "required": true,
           "typeClasses": []
         },
-        "sessionTimestamp": {
+        "targetSchemeCode": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SessionTimestamp",
-          "required": false,
+          "displayName": "TargetSchemeCode",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -329,31 +365,58 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "yieldLiters": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "YieldLiters",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.log-dairy-production-session",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "register-new-herd": {
-      "apiName": "register-new-herd",
-      "description": "Registers a new herd under the operator's ownership, initializing location and head-count tracking.",
-      "displayName": "Register New Herd",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISCO-6121 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "HerdRecord",
+          "objectTypeApiName": "Isco6121ConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,57 +497,48 @@
             }
           }
         },
-        "herdId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HerdId",
-          "required": true,
-          "typeClasses": []
-        },
-        "herdName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HerdName",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastAuditTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastAuditTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "locationLat": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LocationLat",
-          "required": true,
-          "typeClasses": []
-        },
-        "locationLon": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LocationLon",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalHeadCount": {
+        "hierarchyDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalHeadCount",
+          "displayName": "HierarchyDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "parentConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ParentConceptCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
           "required": false,
           "typeClasses": []
         },
@@ -507,475 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-new-herd",
-      "status": "ACTIVE"
-    },
-    "submit-robot-task-proposal": {
-      "apiName": "submit-robot-task-proposal",
-      "description": "Allows the actor layer to submit a new robot task proposal for governor review before any physical execution.",
-      "displayName": "Submit Robot Task Proposal",
-      "operations": [
-        {
-          "objectTypeApiName": "RobotTaskProposal",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governorDecision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernorDecision",
-          "required": false,
-          "typeClasses": []
-        },
-        "proposalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProposalId",
-          "required": true,
-          "typeClasses": []
-        },
-        "proposedByActorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProposedByActorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "riskLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RiskLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "submittedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SubmittedTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetMemberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetMemberId",
-          "required": true,
-          "typeClasses": []
-        },
-        "taskType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TaskType",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.submit-robot-task-proposal",
-      "status": "ACTIVE"
-    },
-    "update-feed-dispensing-schedule": {
-      "apiName": "update-feed-dispensing-schedule",
-      "description": "Modifies feed quantities, timing, or activation status for an existing feed dispensing schedule.",
-      "displayName": "Update Feed Dispensing Schedule",
-      "operations": [
-        {
-          "objectTypeApiName": "FeedDispensingSchedule",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dailyQuantityKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DailyQuantityKg",
-          "required": true,
-          "typeClasses": []
-        },
-        "dispensingIntervalMinutes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DispensingIntervalMinutes",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "feedType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FeedType",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "herdId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HerdId",
-          "required": false,
-          "typeClasses": []
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastModifiedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "scheduleId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ScheduleId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.update-feed-dispensing-schedule",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "DairyProductionLog": {
+    "Isco6121ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,35 +678,91 @@
       },
       "linkTypes": [
         {
-          "apiName": "memberRecord",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "memberRecord",
-          "foreignKeyPropertyApiName": "memberId",
-          "linkTypeRid": "ri.LivestockMember.member-has-production-log.DairyProductionLog",
-          "objectTypeApiName": "LivestockMember",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isco6121SchemeEntry.scheme-to-concept-nodes.Isco6121ConceptNode",
+          "objectTypeApiName": "Isco6121SchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isco6121ConceptNode.concept-to-crosswalk-edges.Isco6121CrosswalkEdge",
+          "objectTypeApiName": "Isco6121CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "DairyProductionLog",
+        "apiName": "Isco6121ConceptNode",
         "datasources": [],
-        "description": "A record of milk yield and quality metrics for a livestock member during a milking session.",
-        "displayName": "Dairy Production Log",
+        "description": "Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.",
+        "displayName": "ISCO-6121 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "logId",
+        "primaryKey": "conceptNodeId",
         "properties": {
+          "canonicalLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isco6121ConceptNode.canonicalLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco6121ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isco6121ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isco6121ConceptNode.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.DairyProductionLog.createdAt",
+            "rid": "ri.Isco6121ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1024,7 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.DairyProductionLog.egressPermitted",
+            "rid": "ri.Isco6121ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1036,19 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.DairyProductionLog.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fatContentPercent": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FatContentPercent",
-            "rid": "ri.DairyProductionLog.fatContentPercent",
+            "rid": "ri.Isco6121ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1060,277 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.DairyProductionLog.governanceStatus",
+            "rid": "ri.Isco6121ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isQualityAlert": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsQualityAlert",
-            "rid": "ri.DairyProductionLog.isQualityAlert",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "logId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LogId",
-            "rid": "ri.DairyProductionLog.logId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "memberId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MemberId",
-            "rid": "ri.DairyProductionLog.memberId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proteinContentPercent": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ProteinContentPercent",
-            "rid": "ri.DairyProductionLog.proteinContentPercent",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SessionTimestamp",
-            "rid": "ri.DairyProductionLog.sessionTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.DairyProductionLog.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.DairyProductionLog.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "yieldLiters": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "YieldLiters",
-            "rid": "ri.DairyProductionLog.yieldLiters",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.DairyProductionLog",
-        "status": "ACTIVE",
-        "titleProperty": "logId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "FeedDispensingSchedule": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "herdRecord",
-          "cardinality": "ONE",
-          "displayName": "herdRecord",
-          "foreignKeyPropertyApiName": "herdId",
-          "linkTypeRid": "ri.HerdRecord.herd-has-feed-schedule.FeedDispensingSchedule",
-          "objectTypeApiName": "HerdRecord",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "FeedDispensingSchedule",
-        "datasources": [],
-        "description": "A schedule defining feed quantities and timing for a herd or individual member, optimized by the actor layer.",
-        "displayName": "Feed Dispensing Schedule",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "scheduleId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.FeedDispensingSchedule.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dailyQuantityKg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DailyQuantityKg",
-            "rid": "ri.FeedDispensingSchedule.dailyQuantityKg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dispensingIntervalMinutes": {
+          "hierarchyDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "DispensingIntervalMinutes",
-            "rid": "ri.FeedDispensingSchedule.dispensingIntervalMinutes",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isco6121ConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.FeedDispensingSchedule.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.FeedDispensingSchedule.executionMode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco6121ConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "feedType": {
+          "parentConceptCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FeedType",
-            "rid": "ri.FeedDispensingSchedule.feedType",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isco6121ConceptNode.parentConceptCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.FeedDispensingSchedule.governanceStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco6121ConceptNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "herdId": {
+          "schemeEntryId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HerdId",
-            "rid": "ri.FeedDispensingSchedule.herdId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.FeedDispensingSchedule.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastModifiedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastModifiedTimestamp",
-            "rid": "ri.FeedDispensingSchedule.lastModifiedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scheduleId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScheduleId",
-            "rid": "ri.FeedDispensingSchedule.scheduleId",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco6121ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1342,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.FeedDispensingSchedule.updatedAt",
+            "rid": "ri.Isco6121ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1354,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.FeedDispensingSchedule.validationDigest",
+            "rid": "ri.Isco6121ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1362,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.FeedDispensingSchedule",
+        "rid": "ri.Isco6121ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "scheduleId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "GovernorAuditEntry": {
+    "Isco6121CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1380,47 +908,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposalRecord",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "proposalRecord",
-          "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.RobotTaskProposal.proposal-audited-by-entry.GovernorAuditEntry",
-          "objectTypeApiName": "RobotTaskProposal",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isco6121ConceptNode.concept-to-crosswalk-edges.Isco6121CrosswalkEdge",
+          "objectTypeApiName": "Isco6121ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "GovernorAuditEntry",
+        "apiName": "Isco6121CrosswalkEdge",
         "datasources": [],
-        "description": "An immutable audit record of a governor decision on a robot task proposal, ensuring traceability and compliance.",
-        "displayName": "Governor Audit Entry",
+        "description": "Deterministic typed crosswalk link connecting ISCO-6121 concepts to external registries.",
+        "displayName": "ISCO-6121 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "auditId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
-          "auditId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuditId",
-            "rid": "ri.GovernorAuditEntry.auditId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco6121CrosswalkEdge.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditTimestamp": {
+          "conceptNodeId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AuditTimestamp",
-            "rid": "ri.GovernorAuditEntry.auditTimestamp",
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isco6121CrosswalkEdge.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1432,19 +960,19 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.GovernorAuditEntry.createdAt",
+            "rid": "ri.Isco6121CrosswalkEdge.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionOutcome": {
+          "crosswalkEdgeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DecisionOutcome",
-            "rid": "ri.GovernorAuditEntry.decisionOutcome",
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isco6121CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1456,7 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.GovernorAuditEntry.egressPermitted",
+            "rid": "ri.Isco6121CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1468,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.GovernorAuditEntry.executionMode",
+            "rid": "ri.Isco6121CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1480,43 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.GovernorAuditEntry.governanceStatus",
+            "rid": "ri.Isco6121CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governorReasonCode": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernorReasonCode",
-            "rid": "ri.GovernorAuditEntry.governorReasonCode",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isco6121CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "humanSignoffRequired": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HumanSignoffRequired",
-            "rid": "ri.GovernorAuditEntry.humanSignoffRequired",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.GovernorAuditEntry.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco6121CrosswalkEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco6121CrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isco6121CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isco6121CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1528,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.GovernorAuditEntry.updatedAt",
+            "rid": "ri.Isco6121CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1540,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.GovernorAuditEntry.validationDigest",
+            "rid": "ri.Isco6121CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1548,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.GovernorAuditEntry",
+        "rid": "ri.Isco6121CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "auditId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "HerdRecord": {
+    "Isco6121Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1566,257 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "memberRecords",
-          "cardinality": "MANY",
-          "displayName": "memberRecords",
-          "linkTypeRid": "ri.HerdRecord.herd-contains-member.LivestockMember",
-          "objectTypeApiName": "LivestockMember",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "feedSchedules",
-          "cardinality": "MANY",
-          "displayName": "feedSchedules",
-          "linkTypeRid": "ri.HerdRecord.herd-has-feed-schedule.FeedDispensingSchedule",
-          "objectTypeApiName": "FeedDispensingSchedule",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "HerdRecord",
-        "datasources": [],
-        "description": "A single herd managed by the operator, containing livestock members and associated dairy production data.",
-        "displayName": "Herd Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "herdId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.HerdRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.HerdRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.HerdRecord.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.HerdRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "herdId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HerdId",
-            "rid": "ri.HerdRecord.herdId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "herdName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HerdName",
-            "rid": "ri.HerdRecord.herdName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastAuditTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastAuditTimestamp",
-            "rid": "ri.HerdRecord.lastAuditTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "locationLat": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LocationLat",
-            "rid": "ri.HerdRecord.locationLat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "locationLon": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LocationLon",
-            "rid": "ri.HerdRecord.locationLon",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalHeadCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TotalHeadCount",
-            "rid": "ri.HerdRecord.totalHeadCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.HerdRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.HerdRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.HerdRecord",
-        "status": "ACTIVE",
-        "titleProperty": "herdId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "LivestockMember": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "herdRecord",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "herdRecord",
-          "foreignKeyPropertyApiName": "herdId",
-          "linkTypeRid": "ri.HerdRecord.herd-contains-member.LivestockMember",
-          "objectTypeApiName": "HerdRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "productionLogs",
-          "cardinality": "MANY",
-          "displayName": "productionLogs",
-          "linkTypeRid": "ri.LivestockMember.member-has-production-log.DairyProductionLog",
-          "objectTypeApiName": "DairyProductionLog",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "proposalRecord",
-          "cardinality": "ONE",
-          "displayName": "proposalRecord",
-          "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.RobotTaskProposal.proposal-targets-member.LivestockMember",
-          "objectTypeApiName": "RobotTaskProposal",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isco6121SchemeEntry.scheme-to-receipts.Isco6121Receipt",
+          "objectTypeApiName": "Isco6121SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "LivestockMember",
+        "apiName": "Isco6121Receipt",
         "datasources": [],
-        "description": "An individual animal within a herd, with health and production attributes tracked by the monitoring robot.",
-        "displayName": "Livestock Member",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISCO-6121.",
+        "displayName": "ISCO-6121 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "memberId",
+        "primaryKey": "receiptId",
         "properties": {
-          "birthDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "BirthDate",
-            "rid": "ri.LivestockMember.birthDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "breed": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Breed",
-            "rid": "ri.LivestockMember.breed",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco6121Receipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1828,7 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.LivestockMember.createdAt",
+            "rid": "ri.Isco6121Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1840,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.LivestockMember.egressPermitted",
+            "rid": "ri.Isco6121Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1852,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.LivestockMember.executionMode",
+            "rid": "ri.Isco6121Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1864,91 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.LivestockMember.governanceStatus",
+            "rid": "ri.Isco6121Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "healthScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "HealthScore",
-            "rid": "ri.LivestockMember.healthScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "herdId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HerdId",
-            "rid": "ri.LivestockMember.herdId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco6121Receipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPregnant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsPregnant",
-            "rid": "ri.LivestockMember.isPregnant",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "memberId": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberId",
-            "rid": "ri.LivestockMember.memberId",
+            "displayName": "ReceiptId",
+            "rid": "ri.Isco6121Receipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.LivestockMember.proposalId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco6121Receipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "species": {
+          "rootCid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Species",
-            "rid": "ri.LivestockMember.species",
+            "displayName": "RootCid",
+            "rid": "ri.Isco6121Receipt.rootCid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tagNumber": {
+          "schemeEntryId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TagNumber",
-            "rid": "ri.LivestockMember.tagNumber",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco6121Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isco6121Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1960,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.LivestockMember.updatedAt",
+            "rid": "ri.Isco6121Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1972,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.LivestockMember.validationDigest",
+            "rid": "ri.Isco6121Receipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isco6121Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1980,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.LivestockMember",
+        "rid": "ri.Isco6121Receipt",
         "status": "ACTIVE",
-        "titleProperty": "memberId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "RobotTaskProposal": {
+    "Isco6121SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1998,42 +1328,96 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetedProposals",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "targetedProposals",
-          "linkTypeRid": "ri.RobotTaskProposal.proposal-targets-member.LivestockMember",
-          "objectTypeApiName": "LivestockMember",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isco6121SchemeEntry.scheme-to-concept-nodes.Isco6121ConceptNode",
+          "objectTypeApiName": "Isco6121ConceptNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "auditEntries",
+          "apiName": "persistenceReceipts",
           "cardinality": "MANY",
-          "displayName": "auditEntries",
-          "linkTypeRid": "ri.RobotTaskProposal.proposal-audited-by-entry.GovernorAuditEntry",
-          "objectTypeApiName": "GovernorAuditEntry",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isco6121SchemeEntry.scheme-to-receipts.Isco6121Receipt",
+          "objectTypeApiName": "Isco6121Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco6121-to-repository-anchor.Isco6121SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isco6121-to-canonical-parent.Isco6121SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "RobotTaskProposal",
+        "apiName": "Isco6121SchemeEntry",
         "datasources": [],
-        "description": "A proposed physical action for the herd-monitoring robot, originating from the actor layer and requiring governor gating before execution.",
-        "displayName": "Robot Task Proposal",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-6121).",
+        "displayName": "ISCO-6121 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "proposalId",
+        "primaryKey": "schemeEntryId",
         "properties": {
+          "canonicalParentScheme": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isco6121SchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco6121SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isco6121SchemeEntry.codebookDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.RobotTaskProposal.createdAt",
+            "rid": "ri.Isco6121SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -2045,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.RobotTaskProposal.egressPermitted",
+            "rid": "ri.Isco6121SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2057,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.RobotTaskProposal.executionMode",
+            "rid": "ri.Isco6121SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -2069,91 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.RobotTaskProposal.governanceStatus",
+            "rid": "ri.Isco6121SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governorDecision": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernorDecision",
-            "rid": "ri.RobotTaskProposal.governorDecision",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco6121SchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.RobotTaskProposal.proposalId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco6121SchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedByActorId": {
+          "revisionLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposedByActorId",
-            "rid": "ri.RobotTaskProposal.proposedByActorId",
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isco6121SchemeEntry.revisionLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskLevel": {
+          "schemeCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RiskLevel",
-            "rid": "ri.RobotTaskProposal.riskLevel",
+            "displayName": "SchemeCode",
+            "rid": "ri.Isco6121SchemeEntry.schemeCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SubmittedTimestamp",
-            "rid": "ri.RobotTaskProposal.submittedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetMemberId": {
+          "schemeEntryId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetMemberId",
-            "rid": "ri.RobotTaskProposal.targetMemberId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "taskType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TaskType",
-            "rid": "ri.RobotTaskProposal.taskType",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco6121SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -2165,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.RobotTaskProposal.updatedAt",
+            "rid": "ri.Isco6121SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2177,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.RobotTaskProposal.validationDigest",
+            "rid": "ri.Isco6121SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2185,59 +1545,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.RobotTaskProposal",
+        "rid": "ri.Isco6121SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "proposalId"
+        "titleProperty": "schemeEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isco6121GovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isco6121GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco6121-to-repository-anchor.Isco6121SchemeEntry",
+          "objectTypeApiName": "Isco6121SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isco6121SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isco6121SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isco6121-to-canonical-parent.Isco6121SchemeEntry",
+          "objectTypeApiName": "Isco6121SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsco6121",
-    "description": "Ontology for an independent livestock and dairy producer where a herd-monitoring robot performs health sensing and feed dispensing under a governor-gated actor, with the operator retaining full owners",
-    "displayName": "Livestock & Dairy Herd Operations",
+    "description": "ISCO-6121: cloud-itonami-isco-6121",
+    "displayName": "ISCO-6121 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-612-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
